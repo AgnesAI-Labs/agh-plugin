@@ -1,0 +1,62 @@
+{
+  "name": "@mebular/agh-plugin",
+  "version": "0.3.9",
+  "description": "Mebular 记忆与任务图接入：把本机 Mebular 守护进程的 MCP 端点声明为 AGH 连接，并提供运行时接入状态自检与记忆/任务协作约定说明。",
+  "license": "MIT",
+  "author": {
+    "name": "Sobert Li (Windsander)",
+    "email": "Windsander@users.noreply.github.com",
+    "url": "https://github.com/Windsander"
+  },
+  "type": "module",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "mcp.json",
+    "SETUP.md",
+    "README.md",
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agnes-plugin",
+    "mcp",
+    "memory",
+    "task-graph",
+    "mebular"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Windsander/Mebular.git"
+  },
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=22.19"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "Mebular 记忆与任务图接入",
+          "summary": "把本机 Mebular 守护进程的 MCP 端点声明为 AGH 连接，并提供接入状态自检与协作约定技能。",
+          "description": "Mebular 是一个本地优先的分布式记忆网络：记忆、任务图与共享 Console 都跑在本机守护进程上，MCP 端点固定在 <守护进程地址>/mcp。本插件用 mcp.json 把该端点声明为 AGH 连接，连接启用后模型得到 mcp__mebular__* 系列记忆与任务工具；另注册一个只读工具，报告当前接入配置（端点来源、端口、是否可达的判断依据）并在缺失时给出可复制的修复步骤；还附带 mebular-memory-protocol 技能说明记忆写入、召回与任务派发的约定。守护进程未启动时，状态工具返回可读的启动指引而不是抛错。"
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills"
+    ],
+    "metadata": {
+      "displayName": "Mebular 记忆与任务图接入",
+      "summary": "把本机 Mebular 守护进程的 MCP 端点声明为 AGH 连接，并提供接入状态自检与协作约定技能。",
+      "description": "Mebular 是一个本地优先的分布式记忆网络：记忆、任务图与共享 Console 都跑在本机守护进程上，MCP 端点固定在 <守护进程地址>/mcp。本插件用 mcp.json 把该端点声明为 AGH 连接，连接启用后模型得到 mcp__mebular__* 系列记忆与任务工具；另注册一个只读工具，报告当前接入配置（端点来源、端口、是否可达的判断依据）并在缺失时给出可复制的修复步骤；还附带 mebular-memory-protocol 技能说明记忆写入、召回与任务派发的约定。守护进程未启动时，状态工具返回可读的启动指引而不是抛错。"
+    }
+  }
+}

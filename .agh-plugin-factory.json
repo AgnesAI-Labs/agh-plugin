@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "@mebular/agh-plugin",
+  "version": "0.3.9",
+  "canonicalId": "npm:@mebular/dsh-plugin@0.3.9",
+  "originRepo": "Windsander/Mebular",
+  "sourceDigest": "sha256:f7774823bf0018a6526f197e7042e3e79fc982441decc05655cadc225273fb6d",
+  "candidateDigest": "sha256:e7f1d1ddc2e377d7c26006782c7c82e158b706b907f12b3fddade7de638ac64d",
+  "updatedAt": "2026-12-19T21:59:17.826Z"
+}
